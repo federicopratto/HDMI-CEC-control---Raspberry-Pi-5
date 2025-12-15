@@ -1,2 +1,7 @@
-# HDMI-CEC-control---Raspberry-Pi-5
-Esta repo contiene un script para poder automatizar el encendido y apagado de la TV conectada a un RB5 usando comandos via HDMI-CEC
+# HDMI-CEC control - Raspberry Pi 5
+
+Esta repo contiene un script para poder automatizar el encendido y apagado de la TV conectada a un RB5 usando comandos via HDMI-CEC.
+
+En Raspberry Pi 5 el manejo de HDMI-CEC cambió de forma significativa respecto a modelos anteriores. Históricamente se utilizaba cec-client (basado en libCEC), que accedía al CEC a través del firmware propietario del SoC Broadcom. En el Pi 5 esto deja de funcionar correctamente porque el hardware y la arquitectura gráfica cambiaron: ya no se usa el firmware de VideoCore como intermediario y el soporte CEC pasa a depender exclusivamente del driver DRM/KMS del kernel Linux (vc4_hdmi). Como consecuencia, cec-client no detecta ni controla de forma fiable los dispositivos CEC, aun cuando el cable y la TV soportan CEC.
+
+A partir de Raspberry Pi OS Bookworm, el método correcto es usar cec-ctl, que interactúa directamente con los dispositivos /dev/cec* expuestos por el kernel. En el Raspberry Pi 5 aparecen dos dispositivos CEC, uno por cada salida micro-HDMI, y solo el puerto físicamente conectado obtiene una dirección física válida (distinta de f.f.f.f). Por eso es necesario detectar dinámicamente qué /dev/cecX está activo antes de enviar comandos. Este enfoque es más robusto, está alineado con el kernel moderno y permite manejar correctamente escenarios con múltiples salidas HDMI, como encendido, apagado y control de la TV mediante CEC.
