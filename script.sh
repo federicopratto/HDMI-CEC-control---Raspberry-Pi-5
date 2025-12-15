@@ -34,5 +34,5 @@ cec-ctl -d "$CEC_DEV" --standby --to 0 >/dev/null
 sleep 5
 
 # Encendemos la TV
-echo "⏻ Enviando ENCENDIDO a la TV..."
+echo "Enviando ENCENDIDO a la TV..."
 cec-ctl -d "$CEC_DEV" --playback --to 0 --image-view-on >/dev/null
